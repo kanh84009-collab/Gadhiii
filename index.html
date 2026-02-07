@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Chulbuli 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    height:100vh;
+    overflow:hidden;
+    color:white;
+}
+
+/* SLIDER */
+.slider{
+    position:absolute;
+    top:0;
+    width:100%;
+    height:50%;
+}
+.slides{
+    display:flex;
+    width:400%;
+    height:100%;
+    animation:slide 16s infinite;
+}
+.slides img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    animation:zoom 4s infinite;
+}
+@keyframes slide{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-100%);}
+    50%{transform:translateX(-200%);}
+    75%{transform:translateX(-300%);}
+    100%{transform:translateX(0);}
+}
+@keyframes zoom{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.12);}
+}
+
+/* HEART */
+.heart-box{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+.heart{
+    font-size:110px;
+    cursor:pointer;
+    animation:beat 1.2s infinite;
+}
+@keyframes beat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+.tap{
+    margin-top:15px;
+    font-size:26px;
+    font-weight:600;
+}
+
+/* NOTE */
+.note{
+    position:absolute;
+    bottom:-100%;
+    width:100%;
+    height:60%;
+    background:rgba(0,0,0,0.65);
+    border-radius:30px 30px 0 0;
+    padding:25px;
+    transition:0.8s;
+}
+.note.show{bottom:0;}
+.note-content{
+    height:100%;
+    overflow:auto;
+    animation:scrollNote 22s linear infinite;
+}
+@keyframes scrollNote{
+    0%{transform:translateY(100%);}
+    100%{transform:translateY(-100%);}
+}
+.note-content h2{
+    font-size:38px;
+    text-align:center;
+    margin-bottom:20px;
+}
+.note-content p{
+    font-size:24px;
+    line-height:1.6;
+    text-align:center;
+}
+
+/* FLOATING HEARTS */
+.floating-heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:28px;
+    animation:floatUp 6s linear infinite;
+    opacity:0.8;
+}
+@keyframes floatUp{
+    to{transform:translateY(-120vh);opacity:0;}
+}
+
+/* CONFETTI */
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+audio{display:none;}
+</style>
+</head>
+
+<body>
+
+<div class="slider">
+    <div class="slides">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+    </div>
+</div>
+
+<div class="heart-box">
+    <div class="heart" onclick="openNote()">❤️</div>
+    <div class="tap">Tap the Heart</div>
+</div>
+
+<div class="note" id="note">
+    <div class="note-content">
+        <h2>Hey Meri Chulbuli 💕</h2>
+        <p>
+        Tum jab hasti ho na, duniya aur bhi khoobsurat lagti hai 🫶  
+        Tumhari ek smile mere din ka sabse best moment hoti hai.  
+        <br><br>
+        Mujhe future ka nahi pata…  
+        par itna pakka hai ki **tum saath ho to sab perfect lagta hai** 💖  
+        <br><br>
+        Tum meri favourite feeling ho,  
+        meri aadat ho,  
+        aur woh reason ho jiske liye main har roz muskuraata hoon 😌  
+        <br><br>
+        ❤️ Will you be mine? ❤️  
+        <br>
+        Hamesha… sirf tumhari 💘
+        </p>
+    </div>
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+function openNote(){
+    document.getElementById("note").classList.add("show");
+    document.getElementById("song").play();
+
+    if(navigator.vibrate){
+        navigator.vibrate([100,50,100]);
+    }
+
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.className="floating-heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },400);
+
+    for(let i=0;i<30;i++){
+        const c=document.createElement("div");
+        c.style.position="fixed";
+        c.style.top="-10px";
+        c.style.left=Math.random()*100+"vw";
+        c.style.width="8px";
+        c.style.height="8px";
+        c.style.background="white";
+        c.style.opacity=Math.random();
+        c.style.animation="fall 3s linear";
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
